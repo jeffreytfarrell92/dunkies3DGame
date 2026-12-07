@@ -1,0 +1,56 @@
+<html>
+<head>
+<script src="https://cdn.jsdelivr.net/npm/three@0.127.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+</head>
+<body>
+<div class="container">
+<audio id="bgAudio" src="music.mp3" preload="auto"></audio>
+WORK IN PROGRESS. WILL UPDATE THROUGHOUT THE DAY ON 12/7
+<button id="myButton">PLAY GAME</button>
+</div>
+<script>
+
+  const button = document.getElementById('myButton');
+
+  button.addEventListener("click", () => {
+    button.style.display = "none";
+    const audio = document.getElementById("bgAudio");
+    audio.play().catch((err) => {
+      console.log("Autoplay blocked until user interaction:", err);
+    });
+// 1. Create the scene
+const scene = new THREE.Scene();
+
+// 2. Create a camera (FOV, aspect ratio, near, far)
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 5;
+
+// 3. Create the renderer and attach it to the DOM
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// 4. Add a 3D object (Mesh = Geometry + Material)
+const geometry = new THREE.BoxGeometry();
+const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+
+// 5. Render loop
+function animate() {
+  requestAnimationFrame(animate);
+  cube.rotation.x += 0.01;
+  cube.rotation.y += 0.01;
+  cube.position.x += 0.01;
+  cube.position.y += 0.01;
+  cube.position.z += 0.01;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+});
+</script>
+</body>
+</html>
